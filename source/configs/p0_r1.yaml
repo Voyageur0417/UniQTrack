@@ -1,0 +1,60 @@
+revision: P0-R1
+seed: 42
+upstream:
+  commit: df2a96c8c3a098567a1149bf0248da6efe6d495d
+  official_path: upstream/RT-DETR/rtdetr_pytorch
+  runtime_path: vendor/rtdetr_v1_compat
+  config: configs/rtdetr/rtdetr_r50vd_6x_coco.yml
+detector_loss:
+  num_classes: 80
+  weight_dict: {loss_vfl: 1, loss_bbox: 5, loss_giou: 2}
+  losses: [vfl, boxes]
+  alpha: 0.75
+  gamma: 2.0
+  matcher:
+    weight_dict: {cost_class: 2, cost_bbox: 5, cost_giou: 2}
+    use_focal_loss: true
+    alpha: 0.25
+    gamma: 2.0
+  branches:
+    main: {matching: one_to_one_hungarian, layers: [6], normalization: valid_gt_count}
+    decoder_auxiliary: {matching: independent_one_to_one_hungarian_per_layer, layers: [1, 2, 3, 4, 5]}
+    encoder_auxiliary: {matching: independent_one_to_one_hungarian, aux_index: 5}
+    dn: {matching: generated_positive_indices_repeated_gt, layers: [1, 2, 3, 4, 5, 6], normalization: valid_gt_count_times_dn_groups}
+  independent_one_to_many: false
+  decision: user_approved_preservation_of_official_v1_objectives
+tracker_loss:
+  frame_average: 0.5
+  contributing_frames: [2, 3]
+  quality_weight: 0.5
+  quality_terms: {confidence: 1, position: 2, identity_visibility: 1}
+  reid_terms: {idcls: 1, arcface: 0.5, triplet: 3}
+  arcface: {scale: 30, margin: 0.5}
+  triplet: {margin: 0.3, mining: batch_hard, invalid_anchor: mask}
+  matching_adaptation: track_priority_for_retained_track_identity_and_hungarian_for_remaining_detection_GT
+reliability_cache:
+  formula: continuous_Eq7_mean_localization_confidence_identity
+  localization: continuous_IoU_for_assigned_valid_GT_without_threshold
+  confidence: corresponding_foreground_prediction_or_zero_if_prediction_missing
+  identity: assigned_GT_identity_equals_known_historical_identity
+  assignment_source: main_output_IdentityMatcher_result_from_generating_bootstrap_tracker
+  unmatched_prediction: q_loc_0_q_id_0_q_conf_retained
+  missing_prediction: all_three_zero_if_outcome_annotation_available
+  masks: [ignored_target, unknown_historical_identity, unknown_assigned_GT_identity, unavailable_outcome_annotation]
+  model_source: frozen_bootstrap_tracker
+  model_checkpoint: null
+  required_provenance: [source_ckpt_sha256, code_commit, manifest_sha256, assignment_source, frame_prev, frame_now]
+  real_cache_generated: false
+environment:
+  venv: .venv
+  python: '3.12.13'
+  torch: '2.4.0+cu121'
+  torchvision: '0.19.0+cu121'
+  transformers: '4.44.2'
+  base_packages: read_only_system_site_packages_from_existing_environment
+  data_api_patch: torchvision_datapoints_to_tv_tensors_and_transform_renames
+  system_or_existing_environment_changes: false
+scope:
+  full_MOT_training: false
+  real_sequence_execution: false
+  synthetic_validation_only: true

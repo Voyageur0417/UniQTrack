@@ -1,0 +1,12 @@
+{
+  "source": "Preserved supplementary COCO-only reconstruction source snapshot",
+  "model_scope": "Separate seed-42 diagnostic model; 20 source-tracker and 20 joint-training epochs; not the original official-test checkpoint",
+  "core_files_modified": false,
+  "checkpoint_metadata": "checkpoints/supplementary_joint_checkpoint.json",
+  "weights_bundled": false,
+  "simulated_results_bundled": false,
+  "official_submissions": {
+    "MOT17": 849883,
+    "MOT20": 865627
+  }
+}

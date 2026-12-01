@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+/data/
+/datasets/
+/outputs/
+/external/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.log
+*.zip
+.DS_Store

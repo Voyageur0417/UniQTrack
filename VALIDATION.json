@@ -1,0 +1,10 @@
+{
+  "source_syntax_files": 122,
+  "native_checkpoint_load_and_CPU_inference": "Passed on one real MOT17 frame; not a benchmark evaluation",
+  "TrackEval_HOTA_CLEAR_Identity": "Passed on a one-real-frame cropped evaluator fixture; not a full-sequence result",
+  "metric_summary_parser": "Passed against actual evaluator output",
+  "CUDA_test": "Unavailable in current execution sandbox; no GPU timing claim",
+  "credential_pattern_scan": "Passed",
+  "simulated_results_in_release": false,
+  "fixed500_rejection_off_full_pipeline_CPU": "Passed on two real frames with one warm-up and two complete smoke repetitions; not a benchmark"
+}
